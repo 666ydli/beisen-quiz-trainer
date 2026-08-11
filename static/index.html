@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>北森测评题库练习</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>北森测评题库练习</h1>
+      <p id="subtitle">从本地 SQLite 数据库读取题目，答题后即时判定，并在浏览器中记忆作答状态。</p>
+    </div>
+    <div class="status-pill" id="dbStatus">加载中…</div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>题目类型</h2>
+        <div id="categoryList" class="category-list"></div>
+      </section>
+      <section class="panel stats">
+        <div class="panel-title-row">
+          <h2>进度</h2>
+          <button id="resetAllBtn" class="danger-btn small-btn" title="清空全部题目的作答记录">重置</button>
+        </div>
+        <div class="progress-caption">已答 / 总题数</div>
+        <div class="progress-text"><span id="currentIndex">0</span> / <span id="totalCount">0</span></div>
+        <div class="progress-bar"><div id="progressBar"></div></div>
+        <div class="progress-legend">
+          <span><i class="legend-box pending"></i>未答</span>
+          <span><i class="legend-box correct"></i>答对</span>
+          <span><i class="legend-box wrong"></i>答错</span>
+        </div>
+        <div class="pager-row">
+          <button id="pagePrevBtn" class="secondary small-btn">上一页</button>
+          <span id="pageInfoNav" class="pager-info">第 0 / 0 页</span>
+          <button id="pageNextBtn" class="secondary small-btn">下一页</button>
+        </div>
+        <div id="questionNav" class="question-nav" aria-label="题号列表"></div>
+      </section>
+    </aside>
+
+    <section class="quiz-card">
+      <div class="quiz-head">
+        <div>
+          <span class="tag" id="categoryTag">-</span>
+          <span class="muted" id="pageInfo"></span>
+        </div>
+        <div class="nav-buttons">
+          <button id="retryBtn" class="secondary">重新回答</button>
+          <button id="prevBtn">上一题</button>
+          <button id="nextBtn">下一题</button>
+        </div>
+      </div>
+
+      <article class="question">
+        <h2 id="questionTitle">请选择题目类型</h2>
+        <div id="stem" class="stem"></div>
+        <div id="images" class="image-list"></div>
+        <div id="options" class="options"></div>
+      </article>
+
+      <section id="result" class="result hidden"></section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    本页面仅供本地练习使用。若图片题的选项未被文字识别，请按截图中从上到下/从左到右对应的 A、B、C、D、E 作答。
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>

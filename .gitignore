@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Local environment
+.env
+.env.*
+
+# SQLite runtime files
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+
+# Logs / temp files
+*.log
+tmp/
+.temp/
+
+# Source PDFs are not required for the app; keep local source files private.
+*.pdf
